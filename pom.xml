@@ -1,0 +1,75 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.hirisun.hcop</groupId>
+    <artifactId>hcop-share-parent</artifactId>
+    <version>3.0-RELEASE</version>
+  </parent>
+  <artifactId>hcop-oap-server</artifactId>
+  <packaging>jar</packaging>
+  <description>oap 服务</description>
+
+  <name>hcop-oap-server</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.hirisun.hcop</groupId>
+      <artifactId>hcop-common-tools</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.hirisun.hcop</groupId>
+      <artifactId>alarm-dao</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>com.hirisun.hcop</groupId>
+          <artifactId>hcop-mybatis-subassembly</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>com.hirisun.hcop</groupId>
+      <artifactId>hcop-redis-subassembly</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.hirisun.hcop</groupId>
+      <artifactId>hcop-kafka-subassembly</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.hirisun.hcop</groupId>
+      <artifactId>prom-dao</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>com.hirisun.hcop</groupId>
+          <artifactId>hcop-mybatis-subassembly</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>com.hirisun.hcop</groupId>
+      <artifactId>okhttp-transfer-subassembly</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.hirisun.hcop</groupId>
+      <artifactId>web-monitor-dao</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>com.hirisun.hcop</groupId>
+          <artifactId>hcop-mybatis-subassembly</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

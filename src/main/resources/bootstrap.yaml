@@ -1,0 +1,30 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      config:
+        server-addr: ${nacos.addr:192.168.10.23:8848}
+        file-extension: yaml
+        refresh-enabled: true
+        namespace: ${hcop.namespace:hcop-dev}
+        shared-configs:
+          - dataId: kafka.yaml
+            group: MID_GROUP
+          - dataId: redis.yaml
+            group: MID_GROUP
+          - dataId: mongo.yaml
+            group: MID_GROUP
+        extension-configs:
+          - dataId: service-discovery.yaml
+            group: GLOBAL_GROUP
+          - dataId: plugin-config.yaml
+            group: GLOBAL_GROUP
+          - dataId: common.yaml
+            group: GLOBAL_GROUP
+  application:
+    name: oap-server
+server:
+  port: 7300
